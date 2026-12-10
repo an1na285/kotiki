@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Особиста веб-візитка Ані — учениці 11 класу." />
+  <title>Аня — creative space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#241b35;--muted:#786d89;--pink:#ff75ad;--violet:#8c72f7;--glass:rgba(255,255,255,.72)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',sans-serif;background:radial-gradient(ellipse at 12% 12%,#ffe0ee 0,transparent 36%),radial-gradient(ellipse at 90% 22%,#e3dcff 0,transparent 34%),linear-gradient(135deg,#fff8fb,#f6f3ff 55%,#fff9f4);overflow-x:hidden}
+    .orb{position:fixed;border-radius:50%;filter:blur(2px);opacity:.45;z-index:-1;animation:float 9s ease-in-out infinite}.orb.one{width:190px;height:190px;background:#ffb9d5;top:55%;left:-85px}.orb.two{width:230px;height:230px;background:#c7baff;right:-110px;top:65%;animation-delay:-4s}
+    @keyframes float{50%{transform:translateY(-25px) translateX(12px)}}
+    .wrap{width:min(1040px,calc(100% - 40px));margin:auto}
+    nav{display:flex;justify-content:space-between;align-items:center;padding:28px 0;color:#6e617e;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+    .brand{font-family:Manrope,sans-serif;font-weight:800;color:var(--ink);letter-spacing:.02em;font-size:17px}.brand span{color:var(--pink)}
+    .nav-tag{border:1px solid #eadff0;border-radius:30px;padding:9px 14px;background:#ffffff80}
+    .hero{padding:70px 0 62px;display:grid;grid-template-columns:1.2fr .8fr;gap:45px;align-items:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #f1d9e8;background:#fff9fc;padding:9px 14px;border-radius:30px;color:#a14e7a;font-size:13px;font-weight:700}
+    .dot{width:7px;height:7px;background:#62c99a;border-radius:50%;box-shadow:0 0 0 4px #62c99a22}
+    h1{font-family:Manrope,sans-serif;font-size:clamp(58px,9vw,104px);line-height:.98;letter-spacing:-.075em;margin:25px 0 20px;font-weight:800}
+    h1 .gradient{background:linear-gradient(100deg,#f16ca8,#9675f5);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .intro{max-width:510px;color:var(--muted);font-size:17px;line-height:1.8;margin:0 0 28px}
+    .cta{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:white;font-weight:700;padding:14px 20px;border-radius:16px;background:linear-gradient(110deg,#f27eae,#9177f5);box-shadow:0 12px 28px #c58bcf55;transition:.25s}.cta:hover{transform:translateY(-3px);box-shadow:0 16px 32px #c58bcf70}
+    .profile{position:relative;min-height:360px;display:grid;place-items:center}
+    .blob{width:min(310px,75vw);aspect-ratio:1;border-radius:43% 57% 56% 44%/44% 43% 57% 56%;background:linear-gradient(145deg,#ffd2e4,#d8ceff 70%);display:grid;place-items:center;transform:rotate(-8deg);box-shadow:inset 0 0 0 13px #ffffff55,0 25px 65px #b9a0d655;animation:morph 8s ease-in-out infinite}
+    @keyframes morph{50%{border-radius:55% 45% 42% 58%/52% 58% 42% 48%;transform:rotate(5deg)}}
+    .avatar{font-size:116px;transform:rotate(8deg);filter:drop-shadow(0 12px 10px #9b6b8b30)}
+    .float-card{position:absolute;background:var(--glass);backdrop-filter:blur(12px);border:1px solid #fff;border-radius:17px;padding:12px 16px;box-shadow:0 12px 30px #5b42651a;font-size:13px;font-weight:700}.float-card.a{top:42px;right:0;transform:rotate(5deg)}.float-card.b{bottom:42px;left:0;transform:rotate(-5deg)}
+    section{padding:34px 0 55px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}.kicker{color:#bd6795;font-size:12px;text-transform:uppercase;letter-spacing:.16em;font-weight:800}.section-title{font:800 clamp(28px,4vw,40px) Manrope,sans-serif;letter-spacing:-.05em;margin:8px 0 0}.small-note{font-size:13px;color:#9a8da6}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--glass);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:23px;padding:23px;box-shadow:0 12px 35px #705a7a0c;transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px #705a7a18}.emoji{font-size:27px;width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(135deg,#ffe3ef,#eee8ff);margin-bottom:18px}.card h3{font:700 18px Manrope,sans-serif;margin:0 0 8px}.card p{font-size:14px;line-height:1.65;color:var(--muted);margin:0}
+    .sites{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.site{display:flex;align-items:center;gap:13px;padding:17px 18px;text-decoration:none;color:var(--ink);background:#ffffffb8;border:1px solid #fff;border-radius:18px;transition:.2s}.site:hover{transform:translateY(-3px);border-color:#e9cce7}.site-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#f4eaff;font-weight:800;color:#936ee5}.site strong{display:block;font:700 14px Manrope,sans-serif}.site small{color:#8b8097;font-size:12px}.arrow{margin-left:auto;color:#a18bab;font-size:19px}
+    footer{padding:28px 0 38px;border-top:1px solid #eadfed;color:#91859b;font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.heart{color:#ed79aa}
+
+    .fortune-box{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center;background:linear-gradient(120deg,#fff9fcdd,#f2efffdd);border:1px solid #fff;border-radius:26px;padding:30px;box-shadow:0 14px 38px #705a7a12;min-height:220px}
+    .fortune-box:after{content:"✦";position:absolute;right:135px;top:-30px;font-size:150px;color:#d8c8ff55;pointer-events:none}
+    .fortune-label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#bd6795;font-weight:800;margin-bottom:12px}
+    .fortune-text{font:800 clamp(22px,4vw,32px) Manrope,sans-serif;line-height:1.35;letter-spacing:-.035em;max-width:700px;margin:0;position:relative;z-index:1}
+    .fortune-sub{color:var(--muted);font-size:14px;line-height:1.7;margin:12px 0 20px;position:relative;z-index:1}
+    .fortune-button{border:0;cursor:pointer;font:700 14px 'DM Sans',sans-serif;color:white;padding:14px 18px;border-radius:14px;background:linear-gradient(110deg,#f27eae,#9177f5);box-shadow:0 10px 22px #c58bcf44;transition:.2s;white-space:nowrap;position:relative;z-index:1}
+    .fortune-button:hover{transform:translateY(-2px)}
+    @media(max-width:720px){.fortune-box{grid-template-columns:1fr;padding:24px}.fortune-button{justify-self:start}.fortune-box:after{right:10px;top:15px;font-size:90px}}
+    @media(max-width:720px){.hero{grid-template-columns:1fr;padding:48px 0 30px;gap:10px}.profile{min-height:300px;grid-row:1}.hero-copy{grid-row:2}.blob{width:245px}.avatar{font-size:92px}.float-card.a{right:5%}.float-card.b{left:5%}.grid,.sites{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column;gap:8px}nav{padding:20px 0}.small-note{display:none}}
+
+    /* Theme switch */
+    .theme-toggle{border:1px solid #eadff0;border-radius:30px;padding:9px 14px;background:#ffffffb8;color:#6e617e;font:600 13px 'DM Sans',sans-serif;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .2s}
+    .theme-toggle:hover{transform:translateY(-2px)}
+    body,.nav-tag,.eyebrow,.card,.site,.fortune-box,.float-card,footer,.theme-toggle{transition:background .3s ease,color .3s ease,border-color .3s ease,box-shadow .3s ease}
+    body[data-theme="dark"]{--ink:#f5efff;--muted:#c2b7d4;--glass:rgba(37,29,54,.82);background:radial-gradient(ellipse at 12% 12%,#45263f 0,transparent 38%),radial-gradient(ellipse at 90% 22%,#302653 0,transparent 36%),linear-gradient(135deg,#15111f,#1c1729 55%,#171321);color:var(--ink)}
+    body[data-theme="dark"] nav{color:#c2b7d4}
+    body[data-theme="dark"] .brand{color:#f5efff}
+    body[data-theme="dark"] .nav-tag{background:#2a2238;border-color:#493b5b;color:#d5c9e6}
+    body[data-theme="dark"] .theme-toggle{background:#302641;border-color:#5b496f;color:#f4eaff}
+    body[data-theme="dark"] .eyebrow{background:#30243a;border-color:#65415f;color:#f2a9d0}
+    body[data-theme="dark"] .intro,body[data-theme="dark"] .card p,body[data-theme="dark"] .fortune-sub{color:#c2b7d4}
+    body[data-theme="dark"] .float-card{background:rgba(44,34,61,.88);border-color:#554466;color:#f5efff}
+    body[data-theme="dark"] .card{background:rgba(39,31,55,.86);border-color:#493b5b;box-shadow:0 12px 35px #00000030}
+    body[data-theme="dark"] .card h3,body[data-theme="dark"] .section-title{color:#f5efff}
+    body[data-theme="dark"] .emoji{background:linear-gradient(135deg,#493047,#393052)}
+    body[data-theme="dark"] .site{background:#292239;border-color:#493b5b;color:#f5efff}
+    body[data-theme="dark"] .site:hover{border-color:#a36eaa}
+    body[data-theme="dark"] .site small,body[data-theme="dark"] .arrow,body[data-theme="dark"] .small-note{color:#b9abc9}
+    body[data-theme="dark"] .site-icon{background:#403052;color:#d8b9ff}
+    body[data-theme="dark"] .fortune-box{background:linear-gradient(120deg,#30243ddd,#282440dd);border-color:#51415f;box-shadow:0 14px 38px #00000030}
+    body[data-theme="dark"] .fortune-box:after{color:#9c79bd33}
+    body[data-theme="dark"] .fortune-label,body[data-theme="dark"] .kicker{color:#f0a4cf}
+    body[data-theme="dark"] footer{border-color:#40344f;color:#b9abc9}
+    body[data-theme="dark"] .orb{opacity:.18}
+    @media(max-width:520px){.theme-toggle{padding:8px 10px;font-size:12px}}
+
+    /* Hello Kitty surprise button */
+    .kitty-corner{position:relative;display:flex;justify-content:flex-end;align-items:center;gap:12px;padding:8px 8px 28px;margin-top:8px}
+    .kitty-hint{font:800 17px Manrope,sans-serif;color:#e46da6;transform:rotate(-7deg);text-align:center;line-height:1.2}
+    .kitty-hint span{display:block;font-size:30px;line-height:1}
+    .kitty-button{width:92px;height:92px;border:0;background:linear-gradient(145deg,#ffe3f0,#e8ddff);border-radius:28px;box-shadow:0 12px 28px #b88acb45;cursor:pointer;display:grid;place-items:center;transition:transform .2s,box-shadow .2s;position:relative;z-index:3}
+    .kitty-button:hover{transform:translateY(-5px) rotate(4deg);box-shadow:0 16px 34px #b88acb66}
+    .kitty-button:active{transform:scale(.92)}
+    .kitty-button svg{width:72px;height:72px;overflow:visible}
+    .cat-pop{position:fixed;z-index:99;pointer-events:none;font-size:30px;left:var(--x);top:var(--y);animation:catFly 1.65s cubic-bezier(.15,.7,.25,1) forwards;filter:drop-shadow(0 4px 5px #8d5b8b44)}
+    @keyframes catFly{0%{opacity:0;transform:translate(0,0) scale(.35) rotate(0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.35) rotate(var(--rot))}}
+    body[data-theme="dark"] .kitty-hint{color:#ffacd2}
+    body[data-theme="dark"] .kitty-button{background:linear-gradient(145deg,#50344d,#393052);box-shadow:0 12px 28px #0005}
+    @media(max-width:520px){.kitty-corner{padding-bottom:20px}.kitty-button{width:80px;height:80px}.kitty-button svg{width:63px;height:63px}.kitty-hint{font-size:15px}}
+
+
+
+    /* Flappy kitty mini-game */
+    .game-card{background:var(--glass);border:1px solid #fff;border-radius:28px;padding:20px;box-shadow:0 16px 42px #705a7a12;overflow:hidden}
+    .game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+    .game-score{font:800 14px Manrope,sans-serif;color:#a45b98;background:#f8eafa;padding:9px 14px;border-radius:30px}
+    .game-stage{position:relative;max-width:520px;margin:auto;border:3px solid #fff;border-radius:22px;overflow:hidden;background:#dff6ff;box-shadow:inset 0 0 0 1px #c5b5ef}
+    #kittyGame{display:block;width:100%;height:auto;aspect-ratio:360/460;touch-action: manipulation;cursor:pointer}
+    .game-help{text-align:center;color:var(--muted);font-size:13px;line-height:1.6;margin:13px 0 0}
+    .game-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+    .game-btn{border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(110deg,#f27eae,#9177f5);color:white;font:700 14px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 8px 18px #c58bcf33;transition:transform .2s}
+    .game-btn:hover{transform:translateY(-2px)}
+    .game-btn.secondary{background:#f1eafa;color:#765b9a;box-shadow:none}
+    body[data-theme="dark"] .game-card{background:rgba(39,31,55,.86);border-color:#493b5b;box-shadow:0 16px 42px #0003}
+    body[data-theme="dark"] .game-score{background:#403052;color:#f0b9e0}
+    body[data-theme="dark"] .game-stage{border-color:#554466}
+    body[data-theme="dark"] .game-btn.secondary{background:#403052;color:#f0d9ff}
+    @media(max-width:520px){.game-card{padding:13px}.game-stage{border-radius:16px}}
+
+
+    /* Playful horror surprise */
+    .horror-zone{display:flex;justify-content:center;padding:8px 0 30px}
+    .horror-trigger{border:1px solid #e8c8d8;border-radius:999px;padding:12px 19px;background:linear-gradient(110deg,#30213d,#5a294b);color:#fff;font:700 14px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 8px 24px #39213d22;transition:transform .2s,box-shadow .2s}
+    .horror-trigger:hover{transform:translateY(-2px);box-shadow:0 12px 28px #39213d44}
+    .horror-modal{position:fixed;inset:0;z-index:5000;display:none;place-items:center;padding:20px;background:rgba(12,7,18,.82);backdrop-filter:blur(8px)}
+    .horror-modal.open{display:grid}
+    .horror-dialog{width:min(390px,100%);padding:30px 24px;border:1px solid #a66b8e;border-radius:25px;background:linear-gradient(145deg,#241526,#3b2037);color:#fff;text-align:center;box-shadow:0 24px 80px #0009}
+    .horror-dialog h2{font:800 28px Manrope,sans-serif;margin:0 0 9px}
+    .horror-dialog p{color:#e5cddd;margin:0 0 22px}
+    .horror-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    .horror-actions button,.scream-close{border:0;border-radius:13px;padding:11px 22px;font:700 14px 'DM Sans',sans-serif;cursor:pointer}
+    #horrorYes{background:#d83e65;color:white}#horrorNo{background:#f2e5f0;color:#51334e}
+    .screamer{position:fixed;inset:0;z-index:6000;display:none;place-items:center;overflow:hidden;background:#050308;color:white;text-align:center;isolation:isolate}
+    .screamer.show{display:grid;animation:screamFlash .78s steps(1,end) 1,screenJolt .34s linear 1}
+    .screamer:before{content:"";position:absolute;inset:-30%;z-index:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#ff174d18 4px 5px);mix-blend-mode:screen;opacity:.9}
+    .screamer:after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 15%,#000 82%);box-shadow:inset 0 0 100px 35px #000}
+    @keyframes screamFlash{0%,24%,50%,74%,100%{background:#050308}25%,75%{background:#8d092c}26%,76%{background:#16030b}}
+    @keyframes screenJolt{0%{transform:translate(0)}15%{transform:translate(-10px,5px)}30%{transform:translate(9px,-6px)}45%{transform:translate(-7px,-4px)}60%{transform:translate(6px,7px)}75%{transform:translate(-3px,2px)}100%{transform:translate(0)}}
+    .screamer-inner{position:relative;z-index:1;padding:24px;animation:innerSnap .24s cubic-bezier(.1,.8,.2,1) both}
+    @keyframes innerSnap{0%{transform:scale(.15) translateY(35px);opacity:0}70%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+    .scary-cat{width:min(84vw,490px);height:auto;filter:grayscale(.45) contrast(1.35) drop-shadow(0 0 18px #ff174d) drop-shadow(0 0 48px #ff174d);animation:catLunge .24s cubic-bezier(.08,.9,.18,1) both}
+    @keyframes catLunge{0%{transform:scale(.025) rotate(-18deg);filter:brightness(4) contrast(2)}55%{transform:scale(1.22) rotate(4deg)}78%{transform:scale(.96) rotate(-2deg)}100%{transform:scale(1.06) rotate(0)}}
+    .screamer-title{font:900 clamp(34px,9vw,76px) Manrope,sans-serif;letter-spacing:.09em;color:#ff174d;text-shadow:0 0 7px #ff174d,0 0 22px #ff174d,5px 5px 0 #000;margin:0 0 18px;animation:titleGlitch .16s steps(2,end) 5}
+    @keyframes titleGlitch{0%{transform:translateX(-3px);text-shadow:4px 0 #00e5ff,-4px 0 #ff174d}50%{transform:translateX(3px);text-shadow:-4px 0 #00e5ff,4px 0 #ff174d}100%{transform:none}}
+    .scream-close{background:#fff;color:#24101b}
+    .screamer-note{font-size:12px;color:#e9cbd6;margin:0 0 14px}
+    @media(prefers-reduced-motion:reduce){.screamer.show,.scary-cat{animation:none}}
+    body[data-theme="dark"] .horror-trigger{border-color:#75445f}
+  </style>
+</head>
+<body>
+  <div class="orb one"></div><div class="orb two"></div>
+  <div class="wrap">
+    <nav><div class="brand">AN<span>✳</span>A / SPACE</div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end"><div class="nav-tag">особиста веб-візитка · 2026</div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Увімкнути темну тему" aria-pressed="false">🌙 Темна тема</button></div></nav>
+    <main>
+      <div class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> Привіт! Рада знайомству</div>
+          <h1>Я — <span class="gradient">Аня.</span></h1>
+          <p class="intro">Учениця 11 класу, яка любить відкривати нове, ловити красиві моменти й перетворювати маленькі ідеї на щось особливе. Вірю, що найцікавіше — попереду ✨</p>
+          <a class="cta" href="#about">Трохи познайомимось <span>↗</span></a>
+        </div>
+        <div class="profile" aria-label="Декоративна ілюстрація">
+          <div class="blob"><div class="avatar">🌷</div></div>
+          <div class="float-card a">☁️ good vibes only</div>
+          <div class="float-card b">🎧 always in my playlist</div>
+        </div>
+      </div>
+      <section id="about">
+        <div class="section-head"><div><div class="kicker">01 / про мене</div><h2 class="section-title">Що мене надихає</h2></div><div class="small-note">Маленькі речі — великі емоції ♡</div></div>
+        <div class="grid">
+          <article class="card"><div class="emoji">🎧</div><h3>Музика</h3><p>Мій спосіб перезавантажитись, зловити настрій і зробити звичайний день особливим.</p></article>
+          <article class="card"><div class="emoji">📸</div><h3>Фото та естетика</h3><p>Люблю помічати красу в деталях, зберігати моменти й надихатися красивими ідеями.</p></article>
+          <article class="card"><div class="emoji">✈️</div><h3>Нові враження</h3><p>Мрію подорожувати, знайомитися з цікавими людьми та не боятися пробувати нове.</p></article>
+        </div>
+      </section>
+
+      <section id="fortune">
+        <div class="section-head"><div><div class="kicker">03 / little magic</div><h2 class="section-title">Передбачення для тебе 🔮</h2></div><div class="small-note">Всесвіт натякає… ♡</div></div>
+        <div class="fortune-box">
+          <div><div class="fortune-label">Твоє передбачення</div><p class="fortune-text" id="fortuneText" aria-live="polite">Сьогодні на тебе чекає маленька приємність, яка змусить усміхнутися ✨</p><p class="fortune-sub">Натисни кнопку, щоб дізнатися, що тобі підготував всесвіт.</p></div>
+          <button class="fortune-button" id="newFortune" type="button">🔮 Ще передбачення</button>
+        </div>
+      </section>
+      <section>
+        <div class="section-head"><div><div class="kicker">02 / learning zone</div><h2 class="section-title">Мої помічники у навчанні</h2></div></div>
+        <div class="sites">
+          <a class="site" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><span class="site-icon">▶</span><span><strong>YouTube</strong><small>Відеоуроки та пояснення</small></span><span class="arrow">↗</span></a>
+          <a class="site" href="https://uk.wikipedia.org/" target="_blank" rel="noopener noreferrer"><span class="site-icon">W</span><span><strong>Wikipedia</strong><small>Швидко знайти інформацію</small></span><span class="arrow">↗</span></a>
+          <a class="site" href="https://prometheus.org.ua/" target="_blank" rel="noopener noreferrer"><span class="site-icon">P</span><span><strong>Prometheus</strong><small>Онлайн-курси та розвиток</small></span><span class="arrow">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+      <section id="kitty-game">
+        <div class="section-head"><div><div class="kicker">04 / котяча аркада</div><h2 class="section-title">Flappy Kitty 🪽</h2></div><div class="small-note">Допоможи котику пролетіти якнайдалі!</div></div>
+        <div class="game-card">
+          <div class="game-top"><strong style="font-family:Manrope,sans-serif">🐱 Котик проти стовпчиків</strong><span class="game-score">Рахунок: <span id="kittyScore">0</span> · Рекорд: <span id="kittyBest">0</span></span></div>
+          <div class="game-stage"><canvas id="kittyGame" width="360" height="460" aria-label="Гра Flappy Kitty. Натискай, щоб котик летів угору та оминав стовпчики."></canvas></div>
+          <p class="game-help" id="gameHelp">Натисни «Почати гру», а потім тицяй по полю або пробіл, щоб махати крильцями 🪽</p>
+          <div class="game-actions"><button class="game-btn" id="gameStart" type="button">▶ Почати гру</button><button class="game-btn secondary" id="gameReset" type="button">↻ Заново</button></div>
+        </div>
+      </section>
+
+      <div class="kitty-corner" aria-label="Котяча кнопка-сюрприз">
+        <div class="kitty-hint"><span>↘</span>тикай!</div>
+        <button class="kitty-button" id="kittyButton" type="button" aria-label="Натисни, щоб випустити котиків" title="Тицяй сюди!"><svg viewBox="0 0 100 100" role="img" aria-label="Мила біла киця з бантиком">
+          <path d="M18 38 L13 13 Q12 8 18 12 L39 27 Q50 22 61 27 L82 12 Q88 8 87 15 L82 40 Q91 51 87 68 Q82 88 50 89 Q18 88 13 68 Q9 51 18 38Z" fill="#fff" stroke="#59465d" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M65 19 Q57 7 67 5 Q77 4 77 15 Q88 4 94 12 Q99 22 80 27Z" fill="#ff6fa8" stroke="#bd477d" stroke-width="2.5"/>
+          <circle cx="34" cy="54" r="3.5" fill="#382c3b"/><circle cx="66" cy="54" r="3.5" fill="#382c3b"/>
+          <ellipse cx="50" cy="64" rx="4" ry="3" fill="#ff9abf"/>
+          <path d="M46 69 Q50 73 54 69" fill="none" stroke="#59465d" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="23" cy="65" rx="7" ry="4" fill="#ffb4ce" opacity=".8"/><ellipse cx="77" cy="65" rx="7" ry="4" fill="#ffb4ce" opacity=".8"/>
+          <path d="M22 58 L8 55 M22 64 L7 65 M78 58 L92 55 M78 64 L93 65" stroke="#59465d" stroke-width="1.8" stroke-linecap="round"/>
+        </svg></button>
+      </div>
+
+      <div class="horror-zone"><button class="horror-trigger" id="horrorTrigger" type="button">🕯️ Увімкнути хоррор-режим</button></div>
+      <div class="horror-modal" id="horrorModal" role="dialog" aria-modal="true" aria-labelledby="horrorQuestion">
+        <div class="horror-dialog"><div style="font-size:38px;margin-bottom:10px">👁️</div><h2 id="horrorQuestion">Ви впевнені?</h2>
+          <p>Там дещо дуже… котяче. Буде гучне «мяу» і коротке блимання 😼</p>
+          <div class="horror-actions"><button id="horrorYes" type="button">Так 😈</button><button id="horrorNo" type="button">Ні, я боюся 🙈</button></div>
+        </div>
+      </div>
+      <div class="screamer" id="screamer" role="alertdialog" aria-modal="true" aria-label="Котячий скрімер">
+        <div class="screamer-inner">
+          <svg class="scary-cat" viewBox="0 0 360 330" role="img" aria-label="Страшна мультяшна киця">
+            <defs><radialGradient id="fur" cx="50%" cy="35%"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#9b879d"/></radialGradient></defs>
+            <path d="M58 116 35 18Q32 4 49 16L119 76Q180 48 241 76L311 16Q328 4 325 22L302 120Q333 161 315 231Q294 305 180 311Q66 305 45 231Q27 161 58 116Z" fill="url(#fur)" stroke="#160d1a" stroke-width="12"/>
+            <path d="M78 165Q112 104 157 157Q163 204 111 210Q78 202 78 165Z M203 157Q248 104 282 165Q282 202 249 210Q197 204 203 157Z" fill="#12050d" stroke="#ff174d" stroke-width="8"/>
+            <ellipse cx="123" cy="169" rx="19" ry="29" fill="#ff174d"/><ellipse cx="237" cy="169" rx="19" ry="29" fill="#ff174d"/>
+            <ellipse cx="123" cy="169" rx="6" ry="25" fill="#050208"/><ellipse cx="237" cy="169" rx="6" ry="25" fill="#050208"/>
+            <path d="M153 225Q180 205 207 225L180 252Z" fill="#250b19" stroke="#ff174d" stroke-width="5"/>
+            <path d="M180 251Q150 294 121 250M180 251Q210 294 239 250" fill="none" stroke="#240817" stroke-width="10" stroke-linecap="round"/>
+            <path d="M82 218 18 204M82 239 12 248M278 218 342 204M278 239 348 248" stroke="#211321" stroke-width="7" stroke-linecap="round"/>
+            <path d="M220 78Q242 35 277 65Q287 97 244 104Z" fill="#e71958" stroke="#250b19" stroke-width="7"/>
+          </svg>
+          <div class="screamer-title">МЯЯЯУУУ!!!</div><p class="screamer-note">Тебе передавали привіт з котячого виміру 👁️</p>
+          <button class="scream-close" id="screamClose" type="button">Я пережила це 😭</button>
+        </div>
+      </div>
+    <footer><span>Зроблено з цікавістю та <span class="heart">♥</span> · Аня, 11 клас</span><span>Мрій сміливо. Дій красиво.</span></footer>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const savedTheme = localStorage.getItem('anya-theme');
+    if (savedTheme === 'dark') document.body.dataset.theme = 'dark';
+    function updateThemeButton() {
+      const isDark = document.body.dataset.theme === 'dark';
+      themeToggle.textContent = isDark ? '☀️ Світла тема' : '🌙 Темна тема';
+      themeToggle.setAttribute('aria-label', isDark ? 'Увімкнути світлу тему' : 'Увімкнути темну тему');
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+    }
+    updateThemeButton();
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.body.dataset.theme !== 'dark';
+      if (isDark) document.body.dataset.theme = 'dark';
+      else delete document.body.dataset.theme;
+      localStorage.setItem('anya-theme', isDark ? 'dark' : 'light');
+      updateThemeButton();
+    });
+
+    const fortuneText = document.getElementById('fortuneText');
+    const fortuneButton = document.getElementById('newFortune');
+    const fortunes = [
+      'Незабаром станеться щось настільки приємне, що ти ще довго згадуватимеш цей день 💗',
+      'Твоя випадкова ідея скоро виявиться геніальною. Не ігноруй її ✨',
+      'На тебе чекає зустріч або повідомлення, яке дуже підніме настрій 📩',
+      'Всесвіт натякає: час перестати сумніватися в собі. Ти впораєшся! 🌷',
+      'Цього тижня тобі несподівано пощастить у дрібниці. Але саме вона зробить день 💫',
+      'Попереду новий етап, і він буде набагато цікавішим, ніж ти думаєш 🚀',
+      'Хтось скоро скаже тобі комплімент. І так, він буде абсолютно заслужений 🥰',
+      'Твій майбутній успіх уже передає привіт. Продовжуй рухатися до своєї мети 💜',
+      'Сьогодні ідеальний день, щоб зробити щось спонтанне (але без домашки на потім 😅)',
+      'Те, про що ти давно мрієш, потроху наближається. Не здавайся 🌟',
+      'На горизонті — нове знайомство, яке може перерости у класну історію 🤝',
+      'Тобі випаде шанс блиснути. Головне — не соромся показати, на що здатна 💅',
+      'Найкраща новина прийде тоді, коли ти найменше її чекатимеш 🎁',
+      'У тебе буде привід пишатися собою. Навіть маленька перемога — це перемога 🏆'
+    ];
+
+    let previousFortune = -1;
+    function showFortune() {
+      let next;
+      do { next = Math.floor(Math.random() * fortunes.length); }
+      while (fortunes.length > 1 && next === previousFortune);
+      previousFortune = next;
+      fortuneText.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:350,easing:'ease-out'});
+      fortuneText.textContent = fortunes[next];
+    }
+    fortuneButton.addEventListener('click', showFortune);
+    showFortune();
+
+    const kittyButton = document.getElementById('kittyButton');
+    const catFaces = ['🐱','🐈','😺','😻','🐾','🎀'];
+    kittyButton.addEventListener('click', () => {
+      const rect = kittyButton.getBoundingClientRect();
+      for (let i = 0; i < 24; i++) {
+        const cat = document.createElement('span');
+        cat.className = 'cat-pop';
+        cat.textContent = catFaces[Math.floor(Math.random() * catFaces.length)];
+        cat.style.setProperty('--x', `${rect.left + rect.width / 2}px`);
+        cat.style.setProperty('--y', `${rect.top + rect.height / 2}px`);
+        cat.style.setProperty('--dx', `${(Math.random() - .5) * 420}px`);
+        cat.style.setProperty('--dy', `${-100 - Math.random() * 430}px`);
+        cat.style.setProperty('--rot', `${(Math.random() - .5) * 100}deg`);
+        cat.style.animationDelay = `${Math.random() * .22}s`;
+        document.body.appendChild(cat);
+        cat.addEventListener('animationend', () => cat.remove(), {once:true});
+      }
+    });
+
+
+
+    // Horror mode: confirmation, short cartoon jumpscare and synthesized meow.
+    (() => {
+      const trigger=document.getElementById('horrorTrigger'), modal=document.getElementById('horrorModal');
+      const yes=document.getElementById('horrorYes'), no=document.getElementById('horrorNo');
+      const screamer=document.getElementById('screamer'), close=document.getElementById('screamClose');
+      let audioContext;
+      trigger.addEventListener('click',()=>modal.classList.add('open'));
+      no.addEventListener('click',()=>modal.classList.remove('open'));
+      modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+      function playMeow(){try{
+        const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+        audioContext=audioContext||new AC();if(audioContext.state==='suspended')audioContext.resume();
+        const t=audioContext.currentTime, osc=audioContext.createOscillator(), gain=audioContext.createGain(), filter=audioContext.createBiquadFilter();
+        osc.type='sawtooth';filter.type='lowpass';filter.frequency.setValueAtTime(1400,t);osc.frequency.setValueAtTime(520,t);osc.frequency.exponentialRampToValueAtTime(980,t+.18);osc.frequency.exponentialRampToValueAtTime(360,t+.72);
+        gain.gain.setValueAtTime(.001,t);gain.gain.exponentialRampToValueAtTime(.22,t+.05);gain.gain.exponentialRampToValueAtTime(.001,t+.82);osc.connect(filter);filter.connect(gain);gain.connect(audioContext.destination);osc.start(t);osc.stop(t+.84);
+        const o2=audioContext.createOscillator(),g2=audioContext.createGain();o2.type='triangle';o2.frequency.setValueAtTime(260,t+.08);o2.frequency.exponentialRampToValueAtTime(180,t+.62);g2.gain.setValueAtTime(.001,t);g2.gain.exponentialRampToValueAtTime(.12,t+.08);g2.gain.exponentialRampToValueAtTime(.001,t+.7);o2.connect(g2);g2.connect(audioContext.destination);o2.start(t+.08);o2.stop(t+.72);
+      }catch(err){}}
+      function show(){
+        modal.classList.remove('open');
+        screamer.classList.remove('show');
+        // Force a fresh animation each time, then hit with a sudden visual/audio jump.
+        void screamer.offsetWidth;
+        screamer.classList.add('show');
+        playMeow();
+        if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+          screamer.style.animation='none';
+          screamer.querySelector('.scary-cat').style.animation='none';
+          screamer.querySelector('.screamer-title').style.animation='none';
+        }
+      }
+      function hide(){
+        screamer.classList.remove('show');screamer.style.animation='';
+        screamer.querySelector('.scary-cat').style.animation='';
+        screamer.querySelector('.screamer-title').style.animation='';
+      }
+      yes.addEventListener('click',show);close.addEventListener('click',hide);
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'){modal.classList.remove('open');hide()}});
+    })();
+
+    // Flappy Kitty game — works with touch, mouse and keyboard.
+    (() => {
+      const canvas = document.getElementById('kittyGame');
+      const ctx = canvas.getContext('2d');
+      const scoreEl = document.getElementById('kittyScore');
+      const bestEl = document.getElementById('kittyBest');
+      const helpEl = document.getElementById('gameHelp');
+      const startBtn = document.getElementById('gameStart');
+      const resetBtn = document.getElementById('gameReset');
+      const W = canvas.width, H = canvas.height;
+      let state = 'ready', kittyY = 220, velocity = 0, pipes = [], score = 0;
+      let lastTime = 0, spawnTimer = 0, animationId = 0;
+      let best = Number(localStorage.getItem('anya-kitty-best') || 0);
+      bestEl.textContent = best;
+      const gravity = 0.34, flapPower = -6.3, pipeWidth = 58, gap = 142;
+
+      function roundedRect(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();}
+      function drawBackground(){
+        const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#bfeaff');g.addColorStop(1,'#f8e5ff');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+        ctx.fillStyle='rgba(255,255,255,.75)';
+        [[55,75,22],[245,105,28],[160,185,17],[315,245,20]].forEach(([x,y,r])=>{ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.arc(x+r*.8,y+5,r*.8,0,Math.PI*2);ctx.arc(x-r*.8,y+7,r*.7,0,Math.PI*2);ctx.fill();});
+        ctx.fillStyle='#d6f4d0';ctx.fillRect(0,H-28,W,28);ctx.fillStyle='#a9dfac';for(let x=0;x<W;x+=18){ctx.beginPath();ctx.arc(x,H-28,10,Math.PI,0);ctx.fill();}
+      }
+      function drawPipes(){
+        pipes.forEach(p=>{
+          const grad=ctx.createLinearGradient(p.x,0,p.x+pipeWidth,0);grad.addColorStop(0,'#8bce9d');grad.addColorStop(.5,'#b5e9ad');grad.addColorStop(1,'#6fbd91');
+          roundedRect(p.x,0,pipeWidth,p.top,9,grad);roundedRect(p.x-5,p.top-18,pipeWidth+10,18,7,'#78c493');
+          const bottomY=p.top+gap;roundedRect(p.x,bottomY,pipeWidth,H-bottomY-28,9,grad);roundedRect(p.x-5,bottomY,pipeWidth+10,18,7,'#78c493');
+          ctx.fillStyle='rgba(255,255,255,.24)';ctx.fillRect(p.x+10,8,7,Math.max(0,p.top-30));ctx.fillRect(p.x+10,bottomY+25,7,Math.max(0,H-bottomY-60));
+        });
+      }
+      function drawKitty(){
+        const x=88,y=kittyY;
+        ctx.save();ctx.translate(x,y);ctx.rotate(Math.max(-.35,Math.min(.55,velocity*.055)));
+        const wingLift=Math.sin(performance.now()/75)*7;
+        // Little feathered wings behind the kitty.
+        ctx.save();ctx.strokeStyle='#c9a5e8';ctx.lineWidth=2;
+        ctx.fillStyle='#fff';
+        ctx.beginPath();ctx.ellipse(-21,-7+wingLift,15,9,-.65,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.beginPath();ctx.ellipse(21,-7-wingLift,15,9,.65,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.strokeStyle='#eadcf7';ctx.lineWidth=1.4;
+        for(let i=0;i<3;i++){
+          ctx.beginPath();ctx.moveTo(-29+i*4,-9+wingLift);ctx.quadraticCurveTo(-22+i*3,-15+wingLift,-17+i*3,-8+wingLift);ctx.stroke();
+          ctx.beginPath();ctx.moveTo(29-i*4,-9-wingLift);ctx.quadraticCurveTo(22-i*3,-15-wingLift,17-i*3,-8-wingLift);ctx.stroke();
+        }
+        ctx.restore();
+        // Soft white kitten head and tiny body — drawn as vector art, not an emoji.
+        ctx.shadowColor='rgba(102,75,125,.2)';ctx.shadowBlur=5;ctx.shadowOffsetY=3;
+        ctx.fillStyle='#fff';ctx.strokeStyle='#bda8cf';ctx.lineWidth=1.7;
+        ctx.beginPath();ctx.ellipse(0,9,19,16,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+        ctx.beginPath();ctx.moveTo(-17,-3);ctx.lineTo(-18,-23);ctx.quadraticCurveTo(-17,-27,-13,-23);ctx.lineTo(-4,-14);
+        ctx.quadraticCurveTo(0,-16,4,-14);ctx.lineTo(13,-23);ctx.quadraticCurveTo(18,-27,18,-21);ctx.lineTo(17,-3);
+        ctx.quadraticCurveTo(17,15,0,16);ctx.quadraticCurveTo(-17,15,-17,-3);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+        // Pink inner ears, eyes, nose, blush and whiskers.
+        ctx.fillStyle='#ffc5dc';ctx.beginPath();ctx.moveTo(-15,-19);ctx.lineTo(-14,-7);ctx.lineTo(-7,-13);ctx.closePath();ctx.fill();
+        ctx.beginPath();ctx.moveTo(15,-19);ctx.lineTo(14,-7);ctx.lineTo(7,-13);ctx.closePath();ctx.fill();
+        ctx.fillStyle='#49394e';ctx.beginPath();ctx.ellipse(-7,-1,2.1,3.2,0,0,Math.PI*2);ctx.ellipse(7,-1,2.1,3.2,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='#ff9fbe';ctx.beginPath();ctx.ellipse(0,5,2.5,1.8,0,0,Math.PI*2);ctx.fill();
+        ctx.fillStyle='rgba(255,151,190,.55)';ctx.beginPath();ctx.ellipse(-12,6,4,2.5,0,0,Math.PI*2);ctx.ellipse(12,6,4,2.5,0,0,Math.PI*2);ctx.fill();
+        ctx.strokeStyle='#88748f';ctx.lineWidth=1;ctx.lineCap='round';
+        ctx.beginPath();ctx.moveTo(-13,4);ctx.lineTo(-20,2);ctx.moveTo(-13,7);ctx.lineTo(-20,8);ctx.moveTo(13,4);ctx.lineTo(20,2);ctx.moveTo(13,7);ctx.lineTo(20,8);ctx.stroke();
+        // Signature pink bow.
+        ctx.fillStyle='#ff75ad';ctx.strokeStyle='#d94f91';ctx.lineWidth=1.2;
+        ctx.beginPath();ctx.moveTo(8,-18);ctx.quadraticCurveTo(1,-27,0,-18);ctx.quadraticCurveTo(0,-11,8,-15);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.beginPath();ctx.moveTo(8,-18);ctx.quadraticCurveTo(15,-28,18,-20);ctx.quadraticCurveTo(19,-13,9,-15);ctx.closePath();ctx.fill();ctx.stroke();
+        ctx.fillStyle='#ffe5f0';ctx.beginPath();ctx.arc(8,-17,2,0,Math.PI*2);ctx.fill();
+        ctx.restore();
+      }
+      function drawHUD(){
+        // Always-visible in-game score and best score.
+        roundedRect(12,12,112,34,17,'rgba(255,255,255,.88)');
+        roundedRect(W-124,12,112,34,17,'rgba(255,255,255,.88)');
+        ctx.textBaseline='middle';ctx.textAlign='left';ctx.fillStyle='#8b579d';ctx.font='700 13px sans-serif';
+        ctx.fillText('⭐ Рахунок: '+score,23,29);
+        ctx.textAlign='right';ctx.fillText('🏆 Рекорд: '+best,W-23,29);
+      }
+      function drawOverlay(title,subtitle){
+        ctx.fillStyle='rgba(48,34,65,.48)';ctx.fillRect(0,0,W,H);
+        roundedRect(28,165,W-56,126,20,'rgba(255,255,255,.94)');
+        ctx.textAlign='center';ctx.fillStyle='#704b91';ctx.font='800 23px Manrope, sans-serif';ctx.fillText(title,W/2,207);
+        ctx.fillStyle='#806d91';ctx.font='14px sans-serif';ctx.fillText(subtitle,W/2,237);
+      }
+      function render(){
+        drawBackground();drawPipes();drawKitty();drawHUD();
+        if(state==='ready')drawOverlay('Flappy Kitty 🪽','Натисни «Почати гру»');
+        if(state==='over')drawOverlay('Ой, зіткнення! 🙀',`Рахунок: ${score} · Рекорд: ${best}`);
+      }
+      function reset(){
+        state='ready';kittyY=220;velocity=0;pipes=[];score=0;spawnTimer=0;lastTime=0;
+        scoreEl.textContent='0';helpEl.textContent='Натисни «Почати гру», а потім тицяй по полю або пробіл, щоб махати крильцями 🪽';
+        startBtn.textContent='▶ Почати гру';cancelAnimationFrame(animationId);render();
+      }
+      function start(){if(state==='running')return;if(state==='over')reset();state='running';velocity=flapPower;helpEl.textContent='Лети між стовпчиками! Тицяй по полю або натискай пробіл 🐾';startBtn.textContent='🪽 Полетіли!';lastTime=0;cancelAnimationFrame(animationId);animationId=requestAnimationFrame(loop);}
+      function flap(){if(state==='ready'){start();return;}if(state==='over')return;velocity=flapPower;}
+      function endGame(){state='over';if(score>best){best=score;localStorage.setItem('anya-kitty-best',String(best));bestEl.textContent=best;}helpEl.textContent='Котик трохи втомився 😹 Натисни «Заново», щоб спробувати ще!';startBtn.textContent='↻ Грати ще';render();}
+      function loop(time){
+        if(state!=='running')return;
+        const dt=Math.min((time-(lastTime||time))/16.67,2);lastTime=time;
+        velocity+=gravity*dt;kittyY+=velocity*dt;spawnTimer+=dt;
+        if(spawnTimer>94){const top=65+Math.random()*170;pipes.push({x:W+10,top,passed:false});spawnTimer=0;}
+        pipes.forEach(p=>{p.x-=2.25*dt;if(!p.passed&&p.x+pipeWidth<88){p.passed=true;score++;scoreEl.textContent=score;}});
+        pipes=pipes.filter(p=>p.x>-pipeWidth-10);
+        const hitBounds=kittyY<15||kittyY>H-42;
+        const hitPipe=pipes.some(p=>88+17>p.x&&88-17<p.x+pipeWidth&&(kittyY-14<p.top||kittyY+14>p.top+gap));
+        if(hitBounds||hitPipe){endGame();return;}
+        render();animationId=requestAnimationFrame(loop);
+      }
+      canvas.addEventListener('pointerdown',e=>{e.preventDefault();flap();});
+      startBtn.addEventListener('click',start);resetBtn.addEventListener('click',reset);
+      document.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='ArrowUp')&&document.activeElement!==startBtn&&document.activeElement!==resetBtn){e.preventDefault();flap();}});
+      render();
+    })();
+
+  </script>
+
+</body>
+</html>
